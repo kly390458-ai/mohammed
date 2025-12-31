@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ليونيل ميسي - الأسطورة الحية</title>
+            <link rel="icon" href="icon.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a237e;
+            --secondary: #ff6f00;
+            --accent: #00bcd4;
+            --dark: #0a0f2b;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #1a237e 0%, #0a0f2b 100%);
+            --gradient-hover: linear-gradient(135deg, #283593 0%, #1a237e 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gradient);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر */
+        header {
+            background: rgba(10, 15, 43, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 111, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            background: rgba(10, 15, 43, 0.98);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .logo:hover img {
+            transform: rotate(360deg);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* التنقل */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.4);
+        }
+
+        /* الهيرو */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1643208589880-2e1dbfd4d94a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            opacity: 0.2;
+            animation: zoomInOut 20s infinite alternate;
+        }
+
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--white), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        /* الأقسام */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .section-card:hover::before {
+            opacity: 1;
+        }
+
+        .section-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow);
+        }
+
+        .section-card i {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .section-card:hover i {
+            color: var(--white);
+            transform: scale(1.2);
+        }
+
+        .section-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .section-card p {
+            color: var(--light);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .section-card:hover h3,
+        .section-card:hover p {
+            color: var(--white);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+            border: 2px solid transparent;
+        }
+
+        .button:hover {
+            background: transparent;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 111, 0, 0.3);
+        }
+
+        /* الفوتر */
+        footer {
+            background: rgba(10, 15, 43, 0.95);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 2px solid rgba(255, 111, 0, 0.3);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        /* الأنيميشن */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .sections-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="e.jpg" alt="ميسي">
+                    <h1>ليونيل ميسي</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="عنا.html">عنّا</a></li>
+                        <li><a href="خدماتنا.html">خدماتنا</a></li>
+                        <li><a href="التواصل مع مطور ويب.html">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="fade-in">ليونيل ميسي</h2>
+                <p class="fade-in">الأسطورة الحية .. الساحر الأرجنتيني .. أعظم لاعب في التاريخ</p>
+                <a href="#sections" class="button fade-in">استكشف الرحلة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- أقسام الموقع -->
+    <div class="container" id="sections">
+        <div class="sections-grid">
+            <!-- الصف الأول -->
+            <div class="section-card" style="animation-delay: 0.1s">
+                <i class="fas fa-user"></i>
+                <h3>السيرة الذاتية</h3>
+                <p>رحلة حياة الأسطورة من روزاريو إلى قمة العالم</p>
+                <a href="السيره الذاتيه.html" class="button">اكتشف القصة</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.2s">
+                <i class="fas fa-home"></i>
+                <h3>الحياة العائلية والشخصية</h3>
+                <p>الجانب الشخصي والعائلي  لليونيل ميسي</p>
+                <a href="الحياه العائليه والشخصيه.html" class="button">تعرف أكثر</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.3s">
+                <i class="fas fa-trophy"></i>
+                <h3>المسيرة الكروية</h3>
+                <p>إنجازات وألقاب غير مسبوقة في عالم كرة القدم</p>
+                <a href="مسيرته الكرويه.html" class="button">شاهد الإنجازات</a>
+            </div>
+
+            <!-- الصف الثاني -->
+            <div class="section-card" style="animation-delay: 0.4s">
+                <i class="fas fa-medal"></i>
+                <h3>الإنجازات والجوائز</h3>
+                <p>سجل الألقاب والجوائز الشخصية التاريخية</p>
+                <a href="انجازات.html" class="button">استعرض الجوائز</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.5s">
+                <i class="fas fa-futbol"></i>
+                <h3>أسلوب اللعب وتأثيره</h3>
+                <p>فنون وأسرار لعبة ميسي الاستثنائية</p>
+                <a href="اسلوب اللعب.html" class="button">تعلم الأسرار</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.6s">
+                <i class="fas fa-flag"></i>
+                <h3>ميسي والمنتخب الأرجنتيني</h3>
+                <p>رحلة العشق مع La Albiceleste والتتويج بالقمة</p>
+                <a href="ميسي مع الارحنتين.html" class="button">تابع الرحلة</a>
+            </div>
+
+            <!-- الصف الثالث -->
+            <div class="section-card" style="animation-delay: 0.7s">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>الأعمال الخيرية</h3>
+                <p>الجانب الإنساني والإنساني للأسطورة</p>
+                <a href="الاعمال الخيرية لليونيل ميسي.html" class="button">اكتشف العطاء</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.8s">
+                <i class="fas fa-camera"></i>
+                <h3>معرض الصور</h3>
+                <p>أجمل اللحظات المصورة في مسيرة الأسطورة</p>
+                <a href="معرض صور ميسي.html" class="button">شاهد الصور</a>
+            </div>
+
+            <div class="section-card" style="animation-delay: 0.9s">
+                <i class="fas fa-video"></i>
+                <h3>معرض الفيديوهات</h3>
+                <p>أروع اللحظات المتحركة والأهداف الخالدة</p>
+                <a href="معرض فيديوهات .html" class="button">شاهد الفيديوهات</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2024 موقع ليونيل ميسي الرسمي. جميع الحقوق محفوظة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تأثير التمرير على الهيدر
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // التنقل بين الصفحات
+        function navigateTo(page) {
+            // يمكنك تفعيل هذا عندما تكون الصفحات جاهزة
+            // window.location.href = page;
+            
+            // مؤقتاً: عرض رسالة
+            const cardTitle = event.currentTarget.querySelector('h3').textContent;
+            showNotification(`سيتم نقلك الئ: ${cardTitle}ّّ`);
+        }
+
+        // إشعارات أنيقة
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--secondary);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // إضافة أنيميشن للإشعارات
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // جعل الأقسام تظهر فوراً مع تأثيرات متتالية
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.section-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${(index * 0.1) + 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

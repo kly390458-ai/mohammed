@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا</title>
+    <link rel="icon" href="icon.png">
+    <style>
+        
+        .services {
+    background-color: #f0f4f8;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    text-align: center;
+    margin: 20px auto;
+    transition: transform 0.3s ease;
+}
+
+.services h3 {
+    color: #1e3799;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.services p {
+    font-size: 18px;
+    color: #576574;
+    margin-bottom: 30px;
+}
+
+.service-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.service-item {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    width: 45%;
+    max-width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+
+    </style>
+
+</head>
+<body style="background-color: cadetblue;">
+    <section class="services" id="services" style="background-color: aquamarine;">
+        <h3>خدماتنا</h3>
+        <p>نحن نسعى لتقديم خدمات متميزة تعزز من نموك في العالم الرقمي، من خلال تلبية احتياجاتك بتقديم حلول تقنية مبتكرة تتماشى مع أهداف عملك. فريقنا من الخبراء يعمل معك لخلق تجربة استثنائية تساهم في تحقيق النجاح والاستدامة في بيئة تنافسية.</p>
+        <div class="service-items">
+            <div class="service-item" onclick="showServiceDetail('design')" style="background-color: aqua;">
+                <h4>تصميم المواقع</h4>
+                <p>تصميم احترافي وجذاب يعكس هوية علامتك التجارية، مع ضمان تجربة مستخدم سلسة تلبي توقعات عملائك وتزيد من ارتباطهم بعلامتك.</p>
+            </div>
+            <div class="service-item" onclick="showServiceDetail('development')"  style="background-color: aqua;">
+                <h4>تطوير تطبيقات الويب</h4>
+                <p>حلول برمجية متكاملة تتسم بالقوة والمرونة، مع تكامل سلس للأنظمة لتمكينك من تقديم خدماتك بأعلى كفاءة وفاعلية.</p>
+            </div>
+            <div class="service-item" onclick="showServiceDetail('consulting')"  style="background-color: aqua;">
+                <h4>الاستشارات التقنية</h4>
+                <p>استشارات تقنية متخصصة ومبنية على التحليل العميق، تساعدك في اتخاذ قرارات استراتيجية لتحقيق التفوق والتميز في بيئتك الرقمية.</p>
+            </div>
+        </div>
+    
+         
+        <div class="service-detail" id="service-detail">
+            <span class="close-btn" onclick="closeServiceDetail()">&#10006;</span>
+            <div id="service-content"></div>
+        </div>
+    </section>
+    <script>
+        function showServiceDetail(service) {
+    const detailBox = document.getElementById('service-detail');
+    const contentBox = document.getElementById('service-content');
+
+    switch(service) {
+        case 'design':
+            contentBox.innerHTML = `
+                <h4>تصميم المواقع</h4>
+                <p>نحن نقدم حلول تصميم مواقع تركز على تحسين تجربة المستخدم وجاذبية الواجهة البصرية. مع فريق من المصممين المبدعين، نقدم تصاميم تناسب احتياجات علامتك التجارية وتعمل على تعزيز تواجدك الرقمي. خدماتنا في التصميم تشمل:</p>
+                <ul>
+                    <li>تحليل شامل لهوية علامتك التجارية وتطوير واجهات متخصصة تتماشى معها.</li>
+                    <li>تصاميم متجاوبة ومرنة تتناسب مع جميع الأجهزة وتضمن تجربة مستخدم متميزة.</li>
+                    <li>تطبيق أفضل معايير تحسين محركات البحث (SEO) لزيادة ظهور الموقع في نتائج البحث.</li>
+                    <li>إدارة وتحديثات مستمرة لضمان توافق الموقع مع آخر تطورات السوق.</li>
+                </ul>
+                <p>هدفنا أن نبتكر تصميماً فريداً وفعالاً، لا يركز فقط على الجماليات بل يعزز التفاعل والارتباط مع المستخدمين.</p>
+            `;
+            break;
+        case 'development':
+            contentBox.innerHTML = `
+                <h4>تطوير تطبيقات الويب</h4>
+                <p>نقدم حلول تطوير متكاملة لتطبيقات الويب باستخدام أحدث التقنيات. نساعدك على بناء نظام رقمي متكامل يتسم بالسرعة والأمان والمرونة، لتتمكن من تقديم خدماتك بفاعلية أكبر. تتضمن خدماتنا في تطوير الويب:</p>
+                <ul>
+                    <li>إنشاء واجهات مستخدم تفاعلية وسهلة الاستخدام باستخدام تقنيات حديثة.</li>
+                    <li>تطوير بنية خلفية قوية تدعم أداء عالي وسرعة استجابة فائقة.</li>
+                    <li>تكامل ذكي مع قواعد البيانات لضمان استمرارية البيانات وحمايتها.</li>
+                    <li>تطبيق أعلى معايير الأمان لضمان حماية المعلومات والبيانات الحساسة.</li>
+                </ul>
+                <p>نحن ملتزمون بتقديم تطبيقات ويب تتماشى مع تطلعاتك وتدعم تطور أعمالك في بيئة تنافسية.</p>
+            `;
+            break;
+        case 'consulting':
+            contentBox.innerHTML = `
+                <h4>الاستشارات التقنية</h4>
+                <p>نقدم لك استشارات تقنية متخصصة تدعم قراراتك الاستراتيجية وتضمن تحقيق نتائج تتوافق مع رؤيتك وأهدافك. فريقنا يملك الخبرة والمعرفة اللازمة لتقديم رؤى تحليلية ونصائح مبنية على أفضل الممارسات. خدماتنا في الاستشارات التقنية تشمل:</p>
+                <ul>
+                    <li>تقييم شامل للوضع الحالي وتقديم توصيات لتحسين العمليات الرقمية.</li>
+                    <li>مساعدة في اختيار الأدوات والمنصات التقنية المناسبة لتحقيق أهدافك.</li>
+                    <li>وضع استراتيجيات للتحول الرقمي تضمن استدامة الأعمال وتلبية متطلبات السوق.</li>
+                    <li>إرشادات خاصة بتحسين الأداء التشغيلي والتكامل التقني بين الأنظمة المختلفة.</li>
+                </ul>
+                <p>نهدف من خلال استشاراتنا إلى تحقيق توافق بين التكنولوجيا واستراتيجيات العمل، مما يساعدك في اتخاذ قرارات مستنيرة ومستدامة.</p>
+            `;
+            break;
+    }
+
+    detailBox.style.display = 'block';
+}
+
+function closeServiceDetail() {
+    document.getElementById('service-detail').style.display = 'none';
+}
+    </script>
+    
+</body>
+</html>

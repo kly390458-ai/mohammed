@@ -1,0 +1,804 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحياة العائلية والشخصية لليونيل ميسي</title>
+    <link rel="icon" href="icon.png">
+    <style>
+        #backBtn {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 9999;
+}
+
+#backBtn:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+#backBtn:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+#backBtn .icon {
+  display: flex;
+  align-items: center;
+}
+        :root {
+            --primary-color: #00529f;
+            --secondary-color: #f9b233;
+            --accent-color: #8b2131;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .family-member {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .family-member:hover {
+            transform: scale(1.03);
+        }
+
+        .member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 5px solid var(--secondary-color);
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-relation {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 4px;
+            background-color: var(--primary-color);
+            transform: translateX(50%);
+        }
+
+        .timeline-item {
+            padding: 1rem 2rem;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            right: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            right: 50%;
+        }
+
+        .timeline-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: -10px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .quote-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote-author {
+            font-weight: bold;
+        }
+
+        .interactive-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background-color: #e0e0e0;
+        }
+
+        .quiz-option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                right: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-right: 70px;
+                padding-left: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                right: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                right: auto;
+                left: -10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .family-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .member-img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>الحياة العائلية والشخصية لليونيل ميسي</h1>
+        <p class="subtitle">رحلة داخل عالم أسطورة كرة القدم خارج الملعب</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-item active" data-target="family">العائلة</div>
+            <div class="nav-item" data-target="story">القصة الشخصية</div>
+            <div class="nav-item" data-target="timeline">الرحلة العائلية</div>
+            <div class="nav-item" data-target="gallery">معرض الصور</div>
+            <div class="nav-item" data-target="interactive">تفاعلي</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- قسم العائلة -->
+        <section id="family" class="section active">
+            <h2>عائلة ميسي</h2>
+            <div class="card">
+                <p>عائلة ميسي هي الداعم الأساسي في حياته، حيث تقدم له الدعم المعنوي والعاطفي في جميع مراحل مسيرته. تعرف على أفراد عائلة الأسطورة الأرجنتينية.</p>
+            </div>
+            
+            <div class="family-grid">
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="انتونيلا.jpg" alt="أنطونيلا روكوزو">
+                    </div>
+                    <div class="member-name">أنطونيلا روكوزو</div>
+                    <div class="member-relation">الزوجة</div>
+                    <p>رفيقة درب ميسي منذ الطفولة، تزوجا في 2017 بعد علاقة دامت أكثر من عقد.</p>
+                </div>
+                
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="تياغو.jpg" alt="تياغو ميسي">
+                    </div>
+                    <div class="member-name">تياغو ميسي</div>
+                    <div class="member-relation">الابن الأكبر</div>
+                    <p>ولد في 2012، ويظهر شغفاً بكرة القدم مثل والده.</p>
+                </div>
+                
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="ماتيو.jpg" alt="ماتيو ميسي">
+                    </div>
+                    <div class="member-name">ماتيو ميسي</div>
+                    <div class="member-relation">الابن الثاني</div>
+                    <p>ولد في 2015، معروف بشخصيته المرحة والحيوية.</p>
+                </div>
+                
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="سيرو.png" alt="سيرو ميسي">
+                    </div>
+                    <div class="member-name">سيرو ميسي</div>
+                    <div class="member-relation">الابن الثالث</div>
+                    <p>ولد في 2018، وهو أصغر أبناء ميسي.</p>
+                </div>
+                
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="ابوه.jpg" alt="خورخي ميسي">
+                    </div>
+                    <div class="member-name">خورخي ميسي</div>
+                    <div class="member-relation">الأب</div>
+                    <p>كان يعمل في مصنع للفولاذ، وهو مدير أعمال ميسي.</p>
+                </div>
+                
+                <div class="family-member">
+                    <div class="member-img">
+                        <img src="امه.jpeg" alt="سيليا كوتشيتيني">
+                    </div>
+                    <div class="member-name">سيليا كوتشيتيني</div>
+                    <div class="member-relation">الأم</div>
+                    <p>عاملة نظافة سابقة، كانت دائماً داعمة لابنها في مسيرته الكروية.</p>
+                </div>
+
+                
+            </div>
+            
+            <div class="quote-section">
+                <div class="quote">"عائلتي هي كل شيء بالنسبة لي. هم من يجعلونني سعيداً ويدفعونني للأمام."</div>
+                <div class="quote-author">- ليونيل ميسي</div>
+            </div>
+        </section>
+
+        <!-- قسم القصة الشخصية -->
+        <section id="story" class="section">
+            <h2>القصة الشخصية</h2>
+            <div class="card">
+                <h3>الطفولة والنشأة</h3>
+                <p>وُلد ليونيل ميسي في 24 يونيو 1987 في روزاريو، الأرجنتين. نشأ في عائلة متواضعة، والده خورخي كان يعمل في مصنع للفولاذ، وأمه سيليا كانت عاملة نظافة. أظهر ميسي موهبة كروية استثنائية منذ سن مبكرة.</p>
+                <p>في سن 11، تم تشخيصه بنقص هرمون النمو، مما كان يعني أن علاجه سيكون مكلفاً للغاية لعائلته. لكن موهبته الاستثنائية جذبت انتباه نادي برشلونة الإسباني، الذي عرض عليه الانتقال إلى إسبانيا ودفع تكاليف علاجه.</p>
+            </div>
+            
+            <div class="card">
+                <h3>لقاء أنطونيلا</h3>
+                <p>تعرف ميسي على زوجته أنطونيلا روكوزو منذ الطفولة في مسقط رأسه روزاريو. أنطونيلا هي ابنة صديق مقرب لعائلة ميسي. على الرغم من انتقال ميسي إلى إسبانيا في سن مبكرة، حافظ الاثنان على علاقتهما.</p>
+                <p>بدأت علاقتهما الرسمية في 2008، وأعلن ميسي عن علاقتهما publicly في 2009. في 2017، تزوجا في حفل فاخر في روزاريو بحضور العديد من نجوم كرة القدم.</p>
+            </div>
+            
+            <div class="card">
+                <h3>الأبوة والحياة العائلية</h3>
+                <p>أصبح ميسي أباً لأول مرة في 2 نوفمبر 2012 عندما ولد ابنه البكر تياغو. ثم رزق بابنه الثاني ماتيو في 2015، وابنه الثالث سيرو في 2018.</p>
+                <p>يصف ميسي الأبوة بأنها "أجمل شيء في الحياة" ويحرص دائماً على قضاء الوقت مع أبنائه رغم جدول أعماله المزدحم. غالباً ما تظهر عائلة ميسي في المباريات لدعمه، وتنشر العائلة صوراً شخصية على وسائل التواصل الاجتماعي تظهر حياتهم اليومية.</p>
+            </div>
+        </section>
+
+        <!-- قسم الخط الزمني -->
+        <section id="timeline" class="section">
+            <h2>الرحلة العائلية</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1987</div>
+                        <h3>الميلاد</h3>
+                        <p>وُلد ليونيل ميسي في روزاريو، الأرجنتين، لوالديه خورخي ميسي وسيليا كوتشيتيني.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1994</div>
+                        <h3>لقاء أنطونيلا</h3>
+                        <p>التقى ميسي بأنطونيلا روكوزو لأول مرة في مسقط رأسه روزاريو.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2000</div>
+                        <h3>الانتقال إلى إسبانيا</h3>
+                        <p>انتقل ميسي إلى برشلونة مع عائلته للانضمام إلى لا ماسيا، أكاديمية النادي.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2008</div>
+                        <h3>بداية العلاقة الرسمية</h3>
+                        <p>بدأ ميسي وأنطونيلا علاقتهما الرسمية بعد سنوات من الصداقة.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2012</div>
+                        <h3>ميلاد تياغو</h3>
+                        <p>ولد الابن البكر لميسي وأنطونيلا، تياغو ميسي.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2015</div>
+                        <h3>ميلاد ماتيو</h3>
+                        <p>رزق ميسي بأنطونيلا بابنهما الثاني، ماتيو ميسي.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017</div>
+                        <h3>الزواج</h3>
+                        <p>تزوج ميسي وأنطونيلا في حفل فاخر في روزاريو بحضور العديد من نجوم كرة القدم.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2018</div>
+                        <h3>ميلاد سيرو</h3>
+                        <p>ولد الابن الثالث لميسي وأنطونيلا، سيرو ميسي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم معرض الصور -->
+        <section id="gallery" class="section">
+            <h2>معرض الصور العائلية</h2>
+            <div class="gallery">
+                
+                
+                <div class="gallery-item">
+                    <img src="زفاف.jpeg" alt="زفاف ميسي" class="gallery-img">
+                    <div class="gallery-overlay">ميسي وزوجته أنطونيلا في حفل زفافهما</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="مع ابناءه.jpg" alt="ميسي مع أبنائه" class="gallery-img">
+                    <div class="gallery-overlay">ميسي مع أبنائه الثلاثة</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="في عطله.png" alt="عائلة ميسي في عطلة" class="gallery-img">
+                    <div class="gallery-overlay">العائلة في عطلة</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="مع والديه.jpg" alt="ميسي مع والديه" class="gallery-img">
+                    <div class="gallery-overlay">ميسي مع والديه</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="في الملعب.jpeg" alt="ميسي مع أبنائه في الملعب" class="gallery-img">
+                    <div class="gallery-overlay">ميسي مع أبنائه في الملعب</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التفاعلي -->
+        <section id="interactive" class="section">
+            <h2>القسم التفاعلي</h2>
+            
+            <div class="interactive-section">
+                <h3>اختبر معلوماتك عن عائلة ميسي</h3>
+                <div class="quiz-container">
+                    <div class="quiz-question" id="question">في أي عام تزوج ميسي من أنطونيلا؟</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="true">2017</div>
+                        <div class="quiz-option">2015</div>
+                        <div class="quiz-option">2019</div>
+                        <div class="quiz-option">2012</div>
+                    </div>
+                    <button class="btn" id="check-answer">تحقق من الإجابة</button>
+                    <div class="result" id="result"></div>
+                </div>
+            </div>
+            
+            <div class="interactive-section">
+                <h3>رسالة إلى عائلة ميسي</h3>
+                <p>اكتب رسالة إلى عائلة ميسي:</p>
+                <textarea id="message" rows="4" style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd;"></textarea>
+                <button class="btn" id="send-message">إرسال الرسالة (رمزية)</button>
+                <div id="message-result" style="margin-top: 15px; font-weight: bold;"></div>
+            </div>
+        </section>
+    </div>
+
+    <button id="backBtn">
+  <span class="icon">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"></path>
+    </svg>
+  </span>
+  <span>رجوع</span>
+</button>
+
+    <script>
+        // التنقل بين الأقسام
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // إزالة النشاط من جميع العناصر
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // إخفاء جميع الأقسام
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // إضافة النشاط للعنصر المحدد
+                this.classList.add('active');
+                
+                // إظهار القسم المحدد
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // اختبار المعلومات
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        document.getElementById('check-answer').addEventListener('click', function() {
+            const selectedOption = document.querySelector('.quiz-option.selected');
+            const resultElement = document.getElementById('result');
+            
+            if (!selectedOption) {
+                resultElement.textContent = 'يرجى اختيار إجابة أولاً!';
+                resultElement.style.display = 'block';
+                resultElement.style.color = 'var(--accent-color)';
+                return;
+            }
+            
+            if (selectedOption.getAttribute('data-correct') === 'true') {
+                resultElement.textContent = 'إجابة صحيحة! أحسنت!';
+                resultElement.style.color = 'green';
+            } else {
+                resultElement.textContent = 'إجابة خاطئة! حاول مرة أخرى.';
+                resultElement.style.color = 'red';
+            }
+            
+            resultElement.style.display = 'block';
+        });
+
+        // إرسال الرسالة
+        document.getElementById('send-message').addEventListener('click', function() {
+            const message = document.getElementById('message').value;
+            const messageResult = document.getElementById('message-result');
+            
+            if (!message.trim()) {
+                messageResult.textContent = 'يرجى كتابة رسالة أولاً!';
+                messageResult.style.color = 'var(--accent-color)';
+                return;
+            }
+            
+            messageResult.textContent = 'شكراً لك على رسالتك! (هذا تفاعل رمزي فقط)';
+            messageResult.style.color = 'green';
+            
+            // مسح النص بعد الإرسال
+            document.getElementById('message').value = '';
+        });
+    </script>
+    <script>
+document.getElementById("backBtn").addEventListener("click", function() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = "/"; // يمكنك تغيير هذا الرابط لصفحتك الرئيسية
+  }
+});
+</script>
+</body>
+</html>

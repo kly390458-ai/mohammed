@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسيرة ليونيل ميسي مع منتخب الأرجنتين</title>
+    <style>
+         
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(to bottom right, #1f4037, #99f2c8);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+         
+        h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-top: 50px;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+         
+        .section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            transform: scale(0.95);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: slideIn 1.5s forwards ease-in;
+        }
+
+        .section:hover {
+            transform: scale(1.03);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+        }
+
+         
+        .section h2 {
+            color: #1f4037;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #333;
+            text-align: justify;
+        }
+
+         
+        button {
+            display: block;
+            margin: 30px auto 20px;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            color: #fff;
+            background: #1f4037;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background-color: #135a89;
+            transform: scale(1.1);
+        }
+
+        
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مسيرة ليونيل ميسي مع منتخب الأرجنتين</h1>
+
+    <div class="section" id="introduction">
+        <h2>البداية الدولية</h2>
+        <p>بدأ ميسي مسيرته مع المنتخب الأرجنتيني في عام 2005، وسرعان ما لفت الأنظار بمهاراته الاستثنائية. كانت بدايته تمهيدًا لمسيرة حافلة بالإنجازات والأهداف الرائعة.</p>
+    </div>
+
+    <div class="section" id="achievements">
+        <h2>إنجازات ميسي مع المنتخب</h2>
+        <p>حقق ميسي إنجازات بارزة مع منتخب بلاده، بما في ذلك الفوز بكوبا أمريكا 2021. هذه اللحظة كانت مليئة بالعواطف حيث أعادت الفخر لجماهير الأرجنتين بعد سنوات طويلة من الانتظار.</p>
+    </div>
+
+    <div class="section" id="world-cup-2022">
+        <h2>كأس العالم 2022</h2>
+        <p>في 2022، حقق ميسي حلمه الأكبر بالفوز بكأس العالم، حيث قاد الأرجنتين للفوز في مباراة مثيرة شهدت تسجيله هدفين ومساهماته في اللحظات الحاسمة. كانت لحظة تاريخية لا تُنسى في مسيرته ومسيرة الأرجنتين.</p>
+    </div>
+
+    <button onclick="toggleExtraInfo()">إظهار المزيد من التفاصيل</button>
+
+    <div id="extra-info" style="display: none;">
+        <div class="section">
+            <h2>تحديات ميسي في البطولة</h2>
+            <p>واجه ميسي العديد من التحديات في بطولة كأس العالم 2022، لكن بفضل إصراره وعزيمته، تغلب على جميع الصعوبات وقاد الفريق إلى تحقيق اللقب الأغلى.</p>
+        </div>
+        <div class="section">
+            <h2>الاحتفالات بعد الفوز</h2>
+            <p>بعد التتويج، احتفلت الجماهير الأرجنتينية بشكل غير مسبوق في شوارع بوينس آيرس، حيث كان فوز ميسي بمثابة تحقيق حلم لكل الشعب الأرجنتيني.</p>
+        </div>
+    </div>
+
+    <script>
+         
+        document.addEventListener('scroll', () => {
+            document.querySelectorAll('.section').forEach((section) => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < window.innerHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        
+        function toggleExtraInfo() {
+            const extraInfo = document.getElementById('extra-info');
+            extraInfo.style.display = extraInfo.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+
+</body>
+</html>

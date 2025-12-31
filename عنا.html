@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عنا</title>
+    <link rel="icon" href="icon.png">
+    <style>
+         
+body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: #fff;
+    padding: 50px 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+    animation: fadeInDown 1s ease;
+}
+
+#about-us, #more-info {
+    padding: 20px;
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+h2 {
+    color: #4CAF50;
+    font-size: 1.8em;
+    margin-top: 10px;
+    text-align: right;
+}
+
+button {
+    padding: 12px 24px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+ 
+.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: right;
+}
+p{
+    text-align: right;
+}
+
+ 
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>من نحن</h1>
+    </header>
+    <section id="about-us">
+        <h2>رؤيتنا</h2>
+        <p>نحن في موقعنا نؤمن بأن التقنية الحديثة تلعب دورًا هامًا في تحسين حياة الأفراد وتعزيز التواصل بين المجتمعات. من هذا المنطلق، نقدم حلولًا تقنية مبتكرة، تساهم في تحقيق رؤية مستقبلية تخدم احتياجات عملائنا المختلفة.</p>
+        
+        <h2>رسالتنا</h2>
+        <p>رسالتنا تتمثل في تقديم خدمات موثوقة ومتكاملة تسهم في تمكين الأفراد والشركات من تحقيق طموحاتهم. نلتزم بالقيم الأساسية للشفافية والمصداقية والاحترافية في جميع أعمالنا.</p>
+        
+        <h2>فريق العمل</h2>
+        <p>يتكون فريقنا من مجموعة من المتخصصين والخبراء في مجالات متعددة، بدءًا من تطوير المواقع والتصميم الجرافيكي إلى التسويق الإلكتروني واستراتيجيات النمو. نحن هنا لدعمكم بخبراتنا وتقديم الحلول التي تواكب تطلعاتكم.</p>
+    </section>
+    
+    <button id="more-info-btn">مزيد من المعلومات</button>
+    
+    <section id="more-info" class="hidden">
+        <h2>خدماتنا</h2>
+        <p>نحن نقدم مجموعة واسعة من الخدمات التي تتضمن تطوير المواقع، تصميم تطبيقات الهواتف الذكية، استشارات التسويق الرقمي، إدارة المحتوى، وتحليل البيانات. كما نقوم بتوفير حلول مخصصة تلبي متطلبات المشاريع الخاصة بكم.</p>
+        
+        <h2>عملاؤنا</h2>
+        <p>نحن نفتخر بقاعدة عملائنا الواسعة والمتنوعة من مختلف القطاعات، بما في ذلك التجارة الإلكترونية، التعليم، الصحة، الترفيه، وغيرها. نعمل على بناء شراكات طويلة الأمد مع عملائنا وتوفير حلول مبتكرة تعزز من نمو أعمالهم.</p>
+        
+        <h2>قيمنا</h2>
+        <p>القيم التي ننتهجها في عملنا تشمل الابتكار المستمر، التفاني في خدمة العملاء، والجودة في تقديم الحلول. نسعى جاهدين لتقديم تجربة استثنائية تجعل عملائنا يثقون بنا ويعتمدون على خدماتنا.</p>
+    </section>
+
+    
+    <script>
+        
+document.getElementById("more-info-btn").addEventListener("click", function() {
+    const moreInfoSection = document.getElementById("more-info");
+    if (moreInfoSection.classList.contains("hidden")) {
+        moreInfoSection.classList.remove("hidden");
+        moreInfoSection.style.opacity = "1";
+        this.textContent = "إخفاء المعلومات";
+        moreInfoSection.style.transform = "translateY(0)";
+    } else {
+        moreInfoSection.classList.add("hidden");
+        moreInfoSection.style.opacity = "0";
+        this.textContent = "مزيد من المعلومات";
+        moreInfoSection.style.transform = "translateY(-20px)";
+    }
+});
+    </script>
+</body>
+</html>

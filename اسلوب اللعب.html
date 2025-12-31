@@ -1,0 +1,683 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسلوب لعب ميسي وتأثيره | أسطورة كرة القدم</title>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #f1c40f;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+
+        /* Main Content */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-item {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: var(--shadow);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Bars */
+        .skill-bars {
+            margin-top: 2rem;
+        }
+
+        .skill {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 5px;
+            transition: width 1.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <h1>أسلوب لعب ميسي وتأثيره</h1>
+            <p class="tagline">تحليل معمق للعبقرية الفريدة التي غيرت مفهوم كرة القدم</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#playing-style">أسلوب اللعب</a></li>
+                <li><a href="#technical-skills">المهارات التقنية</a></li>
+                <li><a href="#tactical-impact">التأثير التكتيكي</a></li>
+                <li><a href="#cultural-impact">التأثير الثقافي</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Playing Style Section -->
+        <section id="playing-style">
+            <h2 class="section-title">أسلوب اللعب الفريد لميسي</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-img" style="background-color: #1a5276;"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">الخصائص الفنية الاستثنائية</h3>
+                        <p>يتميز ميسي بأسلوب لعب فريد يجمع بين القدرات البدنية والفنية والعقلية في تناغم نادر. أبرز ما يميز أسلوب لعبه:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>التحكم الاستثنائي بالكرة حتى في أضيق المساحات وأعلى السرعات</li>
+                            <li>القدرة الفائقة على تغيير الاتجاه والسرعة بشكل مفاجئ يصعب توقعه</li>
+                            <li>التوازن الرائع الذي يمكنه من الصمود أمام التصادمات رغم قصر قامته</li>
+                            <li>الرؤية الثاقبة التي تمكنه من رؤية الفرص قبل تتشكل</li>
+                            <li>القدرة على المراوغة في المساحات الضيقة وكسر خطوط الدفاع</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-img" style="background-color: #f1c40f;"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">الذكاء التكتيكي والحركي</h3>
+                        <p>ما يميز ميسي حقًا ليس فقط مهاراته التقنية، بل ذكاؤه التكتيكي وفهمه العميق للعبة:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>القدرة على قراءة المساحات واختيار التوقيت المناسب للتحركات</li>
+                            <li>الفهم المتقدم لحركة الزملاء والخصوم مما يمكنه من اتخاذ القرارات الصحيحة</li>
+                            <li>المرونة التكتيكية التي تمكنه من اللعب في عدة مراكز بفعالية كبيرة</li>
+                            <li>القدرة على خلق التوازن بين الهجوم والمساعدة في الدفاع عندما يتطلب الأمر</li>
+                            <li>الحدس الذي يمكنه من توقع تحركات الخصوم وتمريراتهم</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-img" style="background-color: #e74c3c;"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">تطور أسلوب اللعب عبر السنوات</h3>
+                        <p>تطور أسلوب لعب ميسي بشكل ملحوظ عبر مسيرته الطويلة:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>في بدايته: كان يركز على المراوغة والسرعة والانفراد بالمدافعين</li>
+                            <li>في ذروته: طور قدراته التهديفية وأصبح هدافًا صافيًا بالإضافة إلى صانع ألعاب</li>
+                            <li>في مرحلة النضج: أصبح قائدًا ومديرًا للعبة مع الحفاظ على قدراته الفردية</li>
+                            <li>في نهاية مسيرته: اعتمد أكثر على الذكاء التكتيكي وتوفير الطاقة مع الحفاظ على التأثير الحاسم</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="technical-skills">
+            <h2 class="section-title">المهارات التقنية لميسي</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">المراوغة والتحكم بالكرة</h3>
+                        <p>تُعتبر مراوغات ميسي من أكثر المهارات إبهارًا في تاريخ كرة القدم. يتميز بقدرته على:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>التحكم بالكرة على مسافات قريبة جدًا من قدميه حتى عند الجري بسرعات عالية</li>
+                            <li>تغيير اتجاهه فجأة بزوايا حادة يصعب على المدافعين متابعتها</li>
+                            <li>استخدام جسده لحماية الكرة بشكل فعال رغم قصر قامته</li>
+                            <li>المراوغة بكلتا القدمين بمستوى متقن متساوٍ تقريبًا</li>
+                            <li>تنفيذ مهارات معقدة تحت الضغط وفي المواقف الحاسمة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">التسديد والدقة</h3>
+                        <p>يتمتع ميسي بمجموعة متنوعة من التسديدات القاتلة:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>التسديدات الأرضية الدقيقة في الزوايا البعيدة عن الحارس</li>
+                            <li>تسديدات قوية من خارج الصندوق باستخدام القدم اليسرى بشكل أساسي</li>
+                            <li>الكرات الثابتة (الضربات الحرة) بدقة متناهية تجعله من أفضل المنفذين</li>
+                            <li>التسديدات المتقنة باستخدام القدم اليمنى رغم كونه أيسر</li>
+                            <li>تسديدات رأسية دقيقة رغم قصر قامته</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-bars">
+                <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">مستوى المهارات التقنية</h3>
+                <div class="skill fade-in">
+                    <div class="skill-name">
+                        <span>التحكم بالكرة</span>
+                        <span>99%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 99%;"></div>
+                    </div>
+                </div>
+                <div class="skill fade-in">
+                    <div class="skill-name">
+                        <span>المراوغة</span>
+                        <span>98%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 98%;"></div>
+                    </div>
+                </div>
+                <div class="skill fade-in">
+                    <div class="skill-name">
+                        <span>التسديد</span>
+                        <span>97%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 97%;"></div>
+                    </div>
+                </div>
+                <div class="skill fade-in">
+                    <div class="skill-name">
+                        <span>التمرير</span>
+                        <span>96%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 96%;"></div>
+                    </div>
+                </div>
+                <div class="skill fade-in">
+                    <div class="skill-name">
+                        <span>الرؤية</span>
+                        <span>98%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 98%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tactical Impact Section -->
+        <section id="tactical-impact">
+            <h2 class="section-title">التأثير التكتيكي لميسي على كرة القدم</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">إعادة تعريف مركز "المهاجم الكاذب"</h3>
+                        <p>أداء ميسي المميز في مركز "المهاجم الكاذب" (False 9) في موسم 2011-2012 غير مفهوم المركز التقليدي للمهاجم بشكل جذري:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>كان يتراجع إلى خط الوسط لخلق فرص هجومية بدلاً من البقاء في منطقة الجزاء</li>
+                            <li>ترك المساحات للاعبي الأجنحة للاندفاع مما أربك دفاعات الخصوم</li>
+                            <li>جذب مدافعي الخصم خارج مواقعهم الطبيعية مما خلق فراغات استغلها زملاؤه</li>
+                            <li>دمج بين دوري المهاجم وصانع الألعاب في مركز واحد</li>
+                            <li>أصبح هذا الأسلوب نموذجًا يحتذى به للفرق التي تمتلك لاعبًا مبدعًا في خط الهجوم</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">تأثيره على بناء الفرق والتكتيكات</h3>
+                        <p>أدى وجود ميسي إلى تغيير الطريقة التي تبني بها الفرق خططها:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>أصبح من الشائع رؤية فرق تبنى خططها الهجومية حول لاعب مبدع واحد</li>
+                            <li>تطوير أنظمة دفاعية متخصصة لمحاولة إيقاف لاعب منفرد مثل ميسي</li>
+                            <li>زيادة التركيز على المرونة التكتيكية للاعبي خط الوسط والهجوم</li>
+                            <li>تغيير مفهوم الأدوار الثابتة في خط الهجوم لصالح المرونة والتبادل</li>
+                            <li>زيادة الاهتمام باللاعبين الذين يمكنهم اللعب في أكثر من مركز</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item fade-in">
+                    <h3 class="comparison-title">قبل ميسي</h3>
+                    <ul style="padding-right: 1.5rem;">
+                        <li>مراكز اللاعبين محددة بوضوح وثابتة</li>
+                        <li>المهاجم يبقى في منطقة الجزاء في الغالب</li>
+                        <li>صانع الألعاب يلعب في خط الوسط فقط</li>
+                        <li>الاعتماد على أنظمة تكتيكية جماعية بحتة</li>
+                        <li>المرونة التكتيكية محدودة في معظم الفرق</li>
+                    </ul>
+                </div>
+                <div class="comparison-item fade-in">
+                    <h3 class="comparison-title">بعد تأثير ميسي</h3>
+                    <ul style="padding-right: 1.5rem;">
+                        <li>ظهور مراكز هجينة تجمع بين أكثر من دور</li>
+                        <li>المهاجمون يتراجعون للمساعدة في صناعة اللعب</li>
+                        <li>تبادل الأدوار بين لاعبي الهجوم أصبح شائعًا</li>
+                        <li>الاعتماد على المواهب الفردية داخل الأنظمة الجماعية</li>
+                        <li>المرونة التكتيكية أصبحت سمة الفرق الكبيرة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cultural Impact Section -->
+        <section id="cultural-impact">
+            <h2 class="section-title">التأثير الثقافي والاجتماعي لميسي</h2>
+            <div class="content-grid">
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">تأثيره على الأجيال الجديدة</h3>
+                        <p>لم يقتصر تأثير ميسي على المستوى الاحترافي، بل امتد ليشمل الأجيال الجديدة من اللاعبين والمشجعين:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>أصبح قدوة للملايين من الأطفال في جميع أنحاء العالم</li>
+                            <li>غير مفهوم "اللاعب المثالي" من الاعتماد على القوة البدنية إلى المهارة والذكاء</li>
+                            <li>أثبت أن القصر الجسدي ليس عائقًا أمام الوصول للقمم في كرة القدم</li>
+                            <li>شجع اللاعبين على تطوير مهاراتهم الفردية إلى أقصى حد</li>
+                            <li>أظهر أهمية التواضع والتركيز رغم الشهرة والنجاح</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-content">
+                        <h3 class="card-title">تأثيره خارج الملعب</h3>
+                        <p>امتد تأثير ميسي ليشمل مجالات خارج كرة القدم:</p>
+                        <ul style="margin-top: 1rem; padding-right: 1.5rem;">
+                            <li>أصبح رمزًا للإصرار والتحدي بعد تجاوزه مشكلة نقص هرمون النمو في طفولته</li>
+                            <li>ساهم في زيادة شعبية كرة القدم في أمريكا الشمالية بعد انتقاله إلى إنتر ميامي</li>
+                            <li>أصبح سفيرًا للعديد من القضايا الإنسانية والخيرية عبر مؤسسته الخيرية</li>
+                            <li>شكل مصدر إلهام للأشخاص ذوي التحديات الجسدية لتحقيق أحلامهم</li>
+                            <li>ساهم في تعزيز صورة الرياضة كوسيلة للتواصل بين الثقافات المختلفة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">800+</div>
+                    <div class="stat-label">هدف في المسيرة</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">350+</div>
+                    <div class="stat-label">تمريرة حاسمة</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">22</div>
+                    <div class="stat-label">عامًا في القمة</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">رقم قياسي عالمي</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h3>أسلوب لعب ميسي وتأثيره - تحليل معمق</h3>
+            <p>"النجاح ليس صدفة، إنه عمل شاق، مثابرة، تعلم، دراسة، تضحية، والأهم من ذلك، حب ما تفعله." - بيليه</p>
+            
+          
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Trigger once on load
+        fadeInOnScroll();
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animate skill bars when they come into view
+        const skillBars = document.querySelectorAll('.skill-level');
+        
+        const animateSkillBars = () => {
+            skillBars.forEach(bar => {
+                const barTop = bar.getBoundingClientRect().top;
+                const barVisible = 150;
+                
+                if (barTop < window.innerHeight - barVisible) {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateSkillBars);
+    </script>
+</body>
+</html>
